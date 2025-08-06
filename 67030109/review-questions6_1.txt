@@ -1,0 +1,28 @@
+คำถามทบทวน
+
+1.Docker vs Native Setup: อธิบายข้อดีของการใช้ Docker เปรียบเทียบกับการติดตั้ง ESP-IDF บน host system
+    - Docker: ติดตั้งง่าย, environment คงที่, ไม่รบกวนระบบหลัก
+    - Native: เข้าถึง hardware ง่าย, เร็วกว่า, แต่ต้องจัดการ dependencies เอ
+
+2.Build Process: อธิบายขั้นตอนการ build ของ ESP-IDF ใน Docker container ตั้งแต่ source code จนได้ binary
+    - Mount โค้ด → idf.py set-target → idf.py build → ได้ไฟล์ .bin, .elf
+    - ใช้ CMake + Ninja ภายใน containe
+
+3.CMake Files: บทบาทของไฟล์ CMakeLists.txt แต่ละไฟล์คืออะไร และทำงานอย่างไรใน Docker environment?
+    ESP-IDF ใช้ CMake เป็น build system โดยมีไฟล์ CMakeLists.txt หลายระดับ:
+        - Root CMakeLists.txt: กำหนด project name และเรียก idf_build_process
+        - Component CMakeLists.txt: อยู่ในแต่ละ component เช่น main/, driver/ เพื่อระบุ source files และ dependencies
+        - CMakeLists.txt ของ ESP-IDF: อยู่ใน framework เพื่อจัดการ build ของ core libraries
+    ใน Docker environment ไฟล์เหล่านี้ทำงานเหมือนกับบน native system เพราะ Docker เพียงจำลอง environment เท่านั้
+
+4.Git Ignore: ไฟล์ .gitignore มีความสำคัญอย่างไรสำหรับ ESP32 project development?
+    - กันไฟล์ build, binary, config editor ไม่ให้เข้า repo
+    - ช่วยให้ repo สะอาดและไม่มี conflic
+
+5.Container Persistence: ข้อมูลใดบ้างที่จะหายไปเมื่อ restart container และข้อมูลใดที่จะอยู่ต่อ?
+    - อยู่ต่อ: โค้ดที่ mount จาก host, config บน host
+    - หายไป: ไฟล์ใน container เช่น build artifacts ถ้าไม่ moun
+
+6.Development Workflow: เปรียบเทียบ workflow การพัฒนาระหว่างการใช้ Docker กับการทำงานบน native system
+    - Docker: เหมาะกับทีม, แชร์ง่าย, ควบคุม environment
+    - Native: เหมาะกับ dev local, เข้าถึง hardware ง่าย, เร็วกว่า
