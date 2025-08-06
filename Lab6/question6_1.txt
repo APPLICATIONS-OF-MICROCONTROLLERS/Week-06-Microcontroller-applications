@@ -1,0 +1,17 @@
+1.Docker vs Native Setup: อธิบายข้อดีของการใช้ Docker เปรียบเทียบกับการติดตั้ง ESP-IDF บน host system
+Docker vs Native Setup การใช้ Docker สำหรับการพัฒนา ESP-IDF มีข้อดีคือไม่ต้องติดตั้ง ESP-IDF โดยตรงบนเครื่องหลัก แค่ดึง Docker image ที่มีสภาพแวดล้อมพร้อมใช้งานมาใช้ ทำให้ทุกคนในทีมมีสภาพแวดล้อมที่เหมือนกัน ลดปัญหาเรื่องเวอร์ชันที่ไม่ตรงกัน และยังสามารถลบ container ออกได้อย่างง่ายดายโดยไม่ทิ้งไฟล์ขยะ ในขณะที่การติดตั้งแบบ Native ต้องติดตั้งเครื่องมือและ dependencies ทั้งหมดด้วยตัวเอง ซึ่งยุ่งยากกว่าและอาจเกิดปัญหาได้ง่าย
+
+2.Build Process: อธิบายขั้นตอนการ build ของ ESP-IDF ใน Docker container ตั้งแต่ source code จนได้ binary
+Build Process ขั้นตอนการ build ใน Docker container เริ่มจากเข้าสู่ container ด้วยคำสั่ง `docker-compose exec esp32-dev bash` จากนั้นโหลด environment ของ ESP-IDF ด้วย `source $IDF_PATH/export.sh` ตั้งค่าเป้าหมาย hardware เป็น `esp32` ด้วย `idf.py set-target esp32` และเริ่มกระบวนการ build ด้วย `idf.py build` สุดท้ายจะได้ไฟล์ binary เช่น `.bin` และ `.elf` ในโฟลเดอร์ `build/`
+
+3.CMake Files: บทบาทของไฟล์ CMakeLists.txt แต่ละไฟล์คืออะไร และทำงานอย่างไรใน Docker environment?
+CMake Files: ไฟล์ `CMakeLists.txt` ระดับ Top-level มีหน้าที่ระบุชื่อโปรเจกต์และรวมการตั้งค่าจาก ESP-IDF เข้ามา ส่วนไฟล์ `main/CMakeLists.txt` จะระบุไฟล์ source ที่จะถูกคอมไพล์และกำหนด include path ซึ่ง CMake จะทำหน้าที่จัดการขั้นตอนเหล่านี้ภายใน Docker container โดยใช้ตัวแปรสภาพแวดล้อมที่กำหนดไว้
+
+4.Git Ignore: ไฟล์ .gitignore มีความสำคัญอย่างไรสำหรับ ESP32 project development?
+Git Ignore: ไฟล์ `.gitignore` มีความสำคัญในการพัฒนาโปรเจกต์ ESP32 เพราะช่วยป้องกันการ commit ไฟล์ที่ไม่จำเป็นหรือไม่ควรเก็บไว้ใน Git เช่น โฟลเดอร์ `build/` ที่เก็บไฟล์ binary, ไฟล์ชั่วคราวจาก IDE หรือไฟล์ที่มีข้อมูลสำคัญ ทำให้ Git repository สะอาดและปลอดภัย
+
+5.Container Persistence: ข้อมูลใดบ้างที่จะหายไปเมื่อ restart container และข้อมูลใดที่จะอยู่ต่อ?
+Container Persistence เมื่อ restart container ข้อมูลที่อยู่ภายใน container เท่านั้นจะหายไป ส่วนข้อมูลที่อยู่ในโฟลเดอร์ที่ถูก Mount จาก host system เช่น โฟลเดอร์โปรเจกต์ที่เชื่อมต่อกับเครื่องหลัก จะยังคงอยู่ไม่หายไปไหน
+
+6.Development Workflow: เปรียบเทียบ workflow การพัฒนาระหว่างการใช้ Docker กับการทำงานบน native system
+Development Workflow การใช้ Docker ทำให้ workflow การพัฒนาเป็นไปอย่างราบรื่น เพราะมีสภาพแวดล้อมที่สม่ำเสมอในทุกเครื่อง ทำให้เหมาะกับการทำงานเป็นทีมและลดปัญหาความเข้ากันของเวอร์ชัน ในขณะที่การทำงานบน native system อาจต้องดูแลและจัดการเครื่องมือด้วยตนเอง ซึ่งอาจเกิดปัญหาได้ง่ายกว่า

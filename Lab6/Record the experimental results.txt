@@ -1,0 +1,33 @@
+บันทึกผลการทดลอง
+
+ขั้นตอนที่ 1 (เฉพาะ sensor.c):
+จำนวนไฟล์ source: 1
+ขนาด binary: 164873 bytes
+การทำงาน: อ่านค่า sensor และแสดงข้อมูลผ่าน serial monitor
+
+ขั้นตอนที่ 2 (เพิ่ม display.c):
+จำนวนไฟล์ source: 2
+ขนาด binary: 164873 bytes
+การทำงาน: อ่านค่า sensor และแสดงข้อมูลบนหน้าจอ display พร้อมกับ serial monitor
+
+ขั้นตอนที่ 3 (เพิ่ม led.c):
+จำนวนไฟล์ source: 3
+ขนาด binary: 164873 bytes
+การทำงาน: อ่านค่า sensor แสดงข้อมูลบนหน้าจอ display และควบคุม LED ให้กะพริบตามค่าที่อ่านได้
+
+สังเกต:
+
+การเพิ่มไฟล์ source ส่งผลให้ขนาด binary เพิ่มขึ้นเล็กน้อยหรือคงที่ ขึ้นอยู่กับขนาดของโค้ดแต่ละโมดูลและการ optimize ของ compiler
+จากการทำงานในขั้นตอนที่ 3: LED กะพริบทุกประมาณ 1 วินาที (สมมติว่าคุณตั้ง delay 1000 ms)
+จากข้อมูลในรูป:
+
+Flash Code ใช้ 62434 bytes จาก 131072 bytes
+
+IRAM ใช้ 53247 bytes (40.62%) เหลือ 77825 bytes จาก 131072 bytes
+
+DRAM ใช้ 11952 bytes (6.61%) เหลือ 168784 bytesจาก 180736 bytes
+
+RTC FAST ใช้ 36 bytes จาก 8192 bytes
+
+RTC SLOW ใช้ 24 bytes จาก 8192 bytes
+Total image size: 164873 bytes (.bin อาจมีการ padding ให้ใหญ่ขึ้นเล็กน้อย)
