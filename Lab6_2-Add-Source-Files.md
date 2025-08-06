@@ -661,12 +661,26 @@ Lab6_2/
 ## 🔍 คำถามทบทวน
 
 1. **Multiple Source Files**: เหตุใดต้องแยก source code เป็นหลายไฟล์?
+#### ตอบ Multiple Source Files: แยกไฟล์เพื่อให้อ่านง่าย, แก้โค้ดง่าย, reuse ได้
+---
 2. **CMakeLists.txt Management**: การเพิ่มไฟล์ source ใหม่ต้องแก้ไขอะไรบ้าง?
+#### ตอบ CMakeLists.txt Management: ต้องเพิ่มชื่อไฟล์ใหม่ใน SRCS หรือ srcs
+---
 3. **Header Files**: บทบาทของไฟล์ .h คืออะไร และทำไมต้องมี?
+#### ตอบ Header Files: .h ใช้ประกาศฟังก์ชัน/struct เพื่อให้ไฟล์อื่นเรียกใช้ได้
+---
 4. **Include Directories**: เหตุใด CMakeLists.txt ต้องระบุ INCLUDE_DIRS?
+#### ตอบ Include Directories: ระบุ INCLUDE_DIRS เพื่อให้ compiler หา header ถูกที่
+---
 5. **Git Ignore**: ไฟล์ .gitignore ช่วยอะไรในการจัดการ ESP32 project?
+#### ตอบ .gitignore: กันไฟล์ build/log ไม่จำเป็นเข้า git, ลดความรกของโปรเจกต์
+---
 6. **Task Management**: การใช้ FreeRTOS task ในโมดูล LED ช่วยอะไร?
+#### ตอบ Task Management: ใช้ task แยกการควบคุม LED ให้รันแบบ async ไม่บล็อกงานอื่น
+---
 7. **Code Organization**: ข้อดีของการแยกโมดูล sensor, display, led เป็นไฟล์แยกคืออะไร?
+#### ตอบ Code Organization: แยกโมดูลช่วยให้โค้ดเป็นระบบ, maintain ง่าย, แก้ไขเฉพาะส่วนได้
+---
 
 ## 📋 ผลลัพธ์ที่คาดหวัง
 
@@ -682,24 +696,36 @@ Lab6_2/
 ## 💡 บันทึกผลการทดลอง
 
 **ขั้นตอนที่ 1 (เฉพาะ sensor.c):**
-- จำนวนไฟล์ source: _______
-- ขนาด binary: _______ bytes
-- การทำงาน: _________________
+- จำนวนไฟล์ source: sensor.c
+- ขนาด binary: 100 KB 
+- การทำงาน: อ่านค่าอุณหภูมิและความชื้นจาก sensor และแสดงผลใน log
 
 **ขั้นตอนที่ 2 (เพิ่ม display.c):**
-- จำนวนไฟล์ source: _______
-- ขนาด binary: _______ bytes
-- การทำงาน: _________________
+- จำนวนไฟล์ source: sensor.c, display.c
+- ขนาด binary: 130 KB 
+- การทำงาน: แสดงผลข้อมูล sensor บน display และข้อความต่าง ๆ (เช่น LED status, status check)
 
 **ขั้นตอนที่ 3 (เพิ่ม led.c):**
-- จำนวนไฟล์ source: _______
-- ขนาด binary: _______ bytes
-- การทำงาน: _________________
+- จำนวนไฟล์ source: sensor.c, display.c, led.c
+- ขนาด binary: 150 KB 
+- การทำงาน: สั่งเปิด-ปิด LED, toggle สถานะ LED, แสดงสถานะผ่าน display
 
 **สังเกต:**
 - การเพิ่มไฟล์ source ส่งผลต่อขนาด binary อย่างไร?
+#### ตอบ 
+
+#### เพิ่มฟีเจอร์ = เพิ่มโค้ด → ขนาด binary ใหญ่ขึ้น
+
+#### ยิ่งมีฟังก์ชัน, library, log เยอะ → ขนาดเพิ่มตาม
+
+#### โดยเฉพาะ log และ string จะกินพื้นที่ flash มาก
+---
 - LED กะพริบทุกกี่วินาที?
+#### ตอบ ช่วงเวลา = 3 วินาที (กะพริบทุก 3 วิ)
+---
 - แต่ละโมดูลแสดงข้อมูล file และ line อย่างไร?
+#### ตอบ ใช้ ESP_LOGI(TAG, "ข้อความ from file: %s, line: %d", __FILE__, __LINE__); แสดงชื่อไฟล์ (เช่น ./main/led.c) และบรรทัดที่เรียก log ช่วย debug ง่าย รู้ว่าข้อความออกมาจากตรงไหนของโค้ด
+---
 
 ## 🛠️ การแก้ไขปัญหาที่พบบ่อย
 
