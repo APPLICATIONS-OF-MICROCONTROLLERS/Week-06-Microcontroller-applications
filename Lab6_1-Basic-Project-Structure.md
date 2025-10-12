@@ -1,4 +1,4 @@
-# Lab 6-1: สร้าง Basic ESP32 Project Structure
+[size-components.txt](https://github.com/user-attachments/files/22873992/size-components.txt)# Lab 6-1: สร้าง Basic ESP32 Project Structure
 
 ## วัตถุประสงค์
 เรียนรู้การสร้างโครงสร้าง project ESP32 แบบ standard และเข้าใจการทำงานของ CMake build system
@@ -333,6 +333,8 @@ void app_main(void)
 
 
 บันทึกผลการ simulate ในโฟลเดอร์ส่งงาน
+[Uploadin[size-files.txt](https://github.com/user-attachments/files/22873993/size-files.txt)g size-components.txt…]()
+
 
 
 ## 🔍 คำถามทบทวน
