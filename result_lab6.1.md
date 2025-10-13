@@ -69,7 +69,9 @@ Executing "ninja size-components"...
 
 
 ## ดูรายละเอียดขนาดตาม source file
-[Uploading sExecuting action: size-files
+```
+
+Executing action: size-files
 Running ninja in directory /project/lab6_1_basic_build/build
 Executing "ninja all"...
 [1/4] cd /project/lab6_1_basic_build/build && /opt/esp/python_env/idf6.0_py3.12_env/bin/python /opt/esp/idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app /project/lab6_1_basic_build/build/partition_table/partition-table.bin /project/lab6_1_basic_build/build/lab6_1_basic_build.bin
@@ -286,7 +288,10 @@ Executing "ninja size-files"...
 │ log_write.c.obj                     │          4 │    4 │    0 │     4 │    0 │     0 │        0 │          0 │     0 │          0 │       0 │        0 │        0 │                  0 │           0 │
 │ spi_bus_lock.c.obj                  │          4 │    0 │    0 │     0 │    0 │     0 │        0 │          0 │     0 │          4 │       4 │        0 │        0 │                  0 │           0 │
 └─────────────────────────────────────┴────────────┴──────┴──────┴───────┴──────┴───────┴──────────┴────────────┴───────┴────────────┴─────────┴──────────┴──────────┴────────────────────┴─────────────┘
-ize-files.txt…]()
+
+
+
+```
 
 
 
