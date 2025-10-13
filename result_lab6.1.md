@@ -1,4 +1,4 @@
-[size-components.txt](https://github.com/user-attachments/files/22888857/size-components.txt)# ผลลัพธ์
+# ผลลัพธ์
 ## ดูขนาด Binary 
 <img width="757" height="382" alt="lab6 1" src="https://github.com/user-attachments/assets/4393acbd-081d-4a53-b528-53827dbbf9c4" />
 
@@ -7,6 +7,8 @@
 
 
 ## ดูรายละเอียดขนาดตาม component
+```
+
 Executing action: size-components
 Running ninja in directory /project/lab6_1_basic_build/build
 Executing "ninja all"...
@@ -59,6 +61,8 @@ Executing "ninja size-components"...
 │ libesp_phy.a            │          5 │    0 │    0 │     0 │    0 │     0 │        0 │          5 │     5 │          0 │       0 │        0 │        0 │                  0 │           0 │
 └─────────────────────────┴────────────┴──────┴──────┴───────┴──────┴───────┴──────────┴────────────┴───────┴────────────┴─────────┴──────────┴──────────┴────────────────────┴─────────────┘
 
+
+```
 
 
 
